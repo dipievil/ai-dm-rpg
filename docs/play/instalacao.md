@@ -22,7 +22,7 @@ A pasta já vem com o arquivo que ensina o mestre a conduzir a mesa e com a liga
 
 Abra a pasta `minha-mesa` no seu cliente de IA, como abriria um projeto qualquer. Na primeira vez, o cliente vai pedir para confiar na pasta e ligar o servidor do jogo; aceite.
 
-A configuração do cliente é feita uma vez só, e cada cliente tem o seu bloco em [Seu cliente de IA](../clients.md). Se algo não conectar, comece por lá.
+A configuração do cliente é feita uma vez só, e cada cliente tem o seu bloco em [Seu cliente de IA](../operation/clients.md). Se algo não conectar, comece por lá.
 
 ## Passo 3 · Crie o personagem
 
@@ -68,7 +68,7 @@ A sua chave fica no `.env`, fora do Git, e continua valendo depois da atualizaç
 | --- | --- |
 | O agente responde como assistente, não como mestre | Confirme que o seu cliente carregou o arquivo de instrução do projeto; abra uma sessão nova. |
 | "Sem autorização" ou `401` | A chave não foi salva ou o cliente não leu `DMRPG_KEY`. Rode o script de novo e reinicie o cliente. |
-| O cliente não encontra as ferramentas do jogo | A configuração MCP não foi aceita. Veja o bloco do seu cliente em [Seu cliente de IA](../clients.md). |
+| O cliente não encontra as ferramentas do jogo | A configuração MCP não foi aceita. Veja o bloco do seu cliente em [Seu cliente de IA](../operation/clients.md). |
 | O mestre diz que algo não pode ser resolvido | O servidor recusou ou está fora. A ação não aconteceu; não insista pedindo o mesmo resultado. |
 | Você quer parar no meio da cena | Diga que vai parar. O mestre fecha a cena e guarda o fio da sessão. |
 

@@ -1,4 +1,4 @@
-<!-- Copiado de docs/clients.md do repositório principal do projeto; edite lá, não aqui. -->
+<!-- Copiado de docs/operation/clients.md do repositório principal do projeto; edite lá, não aqui. -->
 # Seu cliente de IA
 
 Configuração do cliente para abrir a mesa. O servidor é o mesmo para todos: `https://dmrpg.dipiapps.tec/rpc`. Se você roda a própria cópia, troque pela URL local.
@@ -39,7 +39,7 @@ O Codex é a exceção: ele também carrega `~/.codex/.env`, como o bloco dele e
 | VS Code/Copilot | `.github/copilot-instructions.md` | `.mcp.json` |
 | Gemini CLI | `GEMINI.md` | `~/.gemini/settings.json` |
 
-Os arquivos de instrução são gerados a partir do mesmo texto, [`instructions/dmrpg.md`](../instructions/dmrpg.md). Não edite o adaptador à mão.
+Os arquivos de instrução são gerados a partir do mesmo texto, [`instructions/dmrpg.md`](../../instructions/dmrpg.md). Não edite o adaptador à mão.
 
 ## opencode
 
@@ -207,4 +207,4 @@ O Gemini CLI expande `${NOME}` nos headers. Se a variável não chegar, confira 
 
 O servidor continua validando o mundo mesmo quando o cliente ignora o arquivo de instrução: o agente não consegue inventar uma compra confirmada. O texto do MCP reforça as regras, mas a mesa fica menos imersiva sem o arquivo local.
 
-Voltar para [Começar a jogar](play/instalacao.md) · [README](../README.md).
+Voltar para [Começar a jogar](../play/instalacao.md) · [README](../../README.md).

@@ -24,7 +24,7 @@ Abra `minha-mesa` no seu cliente de IA. Na primeira vez, aceite confiar na pasta
 - **Cursor** usa `.cursor/mcp.json`.
 - **Codex** e **Gemini CLI** configuram o MCP nos arquivos globais do próprio cliente.
 
-O passo a passo de cada cliente, com URL, chave e teste, está em [Seu cliente de IA](docs/clients.md). Para o guia completo, veja [Começar a jogar](docs/play/instalacao.md).
+O passo a passo de cada cliente, com URL, chave e teste, está em [Seu cliente de IA](docs/operation/clients.md). Para o guia completo, veja [Começar a jogar](docs/play/instalacao.md).
 
 ## 3. Guarde a chave e jogue
 
