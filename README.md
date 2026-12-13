@@ -2,6 +2,10 @@
 
 Esta pasta é a mesa: as instruções do mestre, a ligação com o servidor e os scripts para guardar a chave. Você não precisa programar nem configurar um servidor.
 
+Você fala o que o seu personagem faz e o mestre responde em cena: narra o lugar, dá voz aos NPCs e consulta o servidor antes de afirmar preço, estoque, dano ou presença. Não aparece menu nem ficha na tela. O mundo é o mesmo para todo mundo; a sua cena é só sua.
+
+Para jogar você precisa de um cliente de IA com suporte a MCP — opencode, Claude Code, Codex, Cursor, VS Code/Copilot ou Gemini CLI — e de Git, ou do botão **Download ZIP**.
+
 ## 1. Clone a mesa
 
 ```sh
@@ -20,7 +24,7 @@ Abra `minha-mesa` no seu cliente de IA. Na primeira vez, aceite confiar na pasta
 - **Cursor** usa `.cursor/mcp.json`.
 - **Codex** e **Gemini CLI** configuram o MCP nos arquivos globais do próprio cliente.
 
-O passo a passo de cada cliente, com URL, chave e teste, está em [Seu cliente de IA](https://github.com/dipievil/agent-dm-rpg/blob/main/docs/clients.md). Para a instalação completa, veja [Começar a jogar](https://github.com/dipievil/agent-dm-rpg/blob/main/docs/play/instalacao.md).
+O passo a passo de cada cliente, com URL, chave e teste, está em [Seu cliente de IA](docs/clients.md). Para o guia completo, veja [Começar a jogar](docs/play/instalacao.md).
 
 ## 3. Guarde a chave e jogue
 
