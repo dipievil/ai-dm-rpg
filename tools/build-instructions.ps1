@@ -48,10 +48,8 @@ if (Test-Path -LiteralPath $CmdDir -PathType Container) {
             exit 1
         }
         $front = $match.Groups[1].Value
-        $cmdBody = $match.Groups[2].Value.TrimStart("`n")
-        if (-not $cmdBody.EndsWith("`n")) {
-            $cmdBody += "`n"
-        }
+        $cmdBody = $match.Groups[2].Value.TrimStart("`n").TrimEnd("`n")
+        $cmdBody += "`n"
         $desc = ([regex]::Match($front, "(?m)^description:\s*(.+)$")).Groups[1].Value.Trim()
         if (-not $desc) {
             Write-Error "missing description: $($file.FullName)"

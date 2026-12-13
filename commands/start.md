@@ -14,4 +14,3 @@ Set up the table before the first scene. The player has just typed `/start`.
 5. If the script reports a saved key that does not work, tell the player to delete the `DMRPG_KEY` line from `.env` and type `/start` again.
 
 The script writes the key and the recovery code to the terminal. Never repeat them in the chat, never call `register` yourself, and never put either of them in the story.
-
