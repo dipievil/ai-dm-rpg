@@ -32,7 +32,7 @@ Na conversa com o mestre, digite:
 /start
 ```
 
-O comando confere o servidor oficial, aponta o cliente para ele, cria a sua chave no `.env` da pasta — que não vai para o Git — e mostra o **código de recuperação** no terminal. Anote o código fora do jogo: ele é a única forma de reaver a conta. Depois, feche e reabra o cliente pelo terminal, com o `.env` carregado (o comando de cada cliente está em [Seu cliente de IA](../operation/clients.md)).
+O comando confere o servidor oficial, aponta o cliente para ele, cria a sua chave no `.env` da pasta — que não vai para o Git — e mostra o **código de recuperação** no terminal. Se a mesa já está configurada e o servidor responde, ele só confirma o endereço e devolve você ao MESA, sem trocar de servidor. Anote o código fora do jogo: ele é a única forma de reaver a conta. Depois, feche e reabra o cliente pelo terminal, com o `.env` carregado (o comando de cada cliente está em [Seu cliente de IA](../operation/clients.md)).
 
 Se o servidor oficial não responder, o mestre avisa: **“Servidor indisponível. Use '/start-local' para configurar uma sessão local”**. Para jogar na sua cópia do servidor, use:
 

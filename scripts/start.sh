@@ -1,9 +1,10 @@
 #!/bin/sh
 # Configura a mesa: confere o servidor, aponta o cliente para ele, cria a chave
-# quando falta e deixa o jogador pronto para a primeira cena.
+# quando falta e deixa o jogador pronto para a primeira cena. Com a mesa já
+# configurada e respondendo, só confirma e devolve o jogador ao MESA.
 #
 # Uso:
-#   scripts/start.sh                 servidor oficial
+#   scripts/start.sh                 mesa atual, ou servidor oficial se não houver
 #   scripts/start.sh --local         servidor local em http://127.0.0.1:8787/rpc
 #   scripts/start.sh --local HOST    outro servidor, com ou sem esquema e /rpc
 set -eu
@@ -12,6 +13,7 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 OFFICIAL=${DMRPG_OFFICIAL_URL:-https://dmrpg.dipiapps.tec/rpc}
 LOCAL_DEFAULT=${DMRPG_LOCAL_URL:-http://127.0.0.1:8787/rpc}
 OFFICIAL_MESSAGE="Servidor indisponível. Use '/start-local' para configurar uma sessão local"
+CONFIGS="opencode.json .mcp.json .cursor/mcp.json .gemini/settings.json"
 
 LOCAL=0
 TARGET=""
@@ -56,6 +58,39 @@ die() {
 
 command -v curl >/dev/null 2>&1 || die "curl nao encontrado: instale o curl e rode de novo"
 
+saved_key() {
+    [ -f "$ROOT/.env" ] && grep -q '^DMRPG_KEY=.' "$ROOT/.env" || return 1
+    sed -n 's/^DMRPG_KEY=//p' "$ROOT/.env" | tail -1
+}
+
+# URL que o cliente está usando hoje.
+current_url() {
+    for file in $CONFIGS; do
+        [ -f "$ROOT/$file" ] || continue
+        url=$(sed -n 's/.*"[a-zA-Z]*[Uu]rl"[[:space:]]*:[[:space:]]*"\([^"]*\/rpc\)".*/\1/p' "$ROOT/$file" | head -1)
+        if [ -n "$url" ]; then
+            printf '%s' "$url"
+            return 0
+        fi
+    done
+    return 1
+}
+
+key_ok() {
+    code=$(curl -s -o /dev/null -w '%{http_code}' -m 10 -X POST "$1" \
+        -H "Authorization: Bearer $2" \
+        -d '{"jsonrpc":"2.0","id":1,"method":"whoami"}')
+    [ "$code" = "200" ]
+}
+
+# Mesa já configurada: /start não troca de servidor por baixo do jogador.
+if [ "$LOCAL" -eq 0 ] && KEY=$(saved_key) && CUR=$(current_url); then
+    if key_ok "$CUR" "$KEY"; then
+        echo "Mesa já configurada em ${CUR%/rpc}. Continue no modo MESA."
+        exit 0
+    fi
+fi
+
 # Sem servidor não há mesa: a configuração fica como estava.
 if ! curl -fsS -m 6 "$BASE/health" >/dev/null 2>&1; then
     if [ "$LOCAL" -eq 1 ]; then
@@ -82,17 +117,13 @@ rewrite() {
     fi
 }
 
-for file in opencode.json .mcp.json .cursor/mcp.json .gemini/settings.json; do
+for file in $CONFIGS; do
     rewrite "$ROOT/$file"
 done
 
-if [ -f "$ROOT/.env" ] && grep -q '^DMRPG_KEY=.' "$ROOT/.env"; then
-    KEY=$(sed -n 's/^DMRPG_KEY=//p' "$ROOT/.env" | tail -1)
-    CODE=$(curl -s -o /dev/null -w '%{http_code}' -m 10 -X POST "$URL" \
-        -H "Authorization: Bearer $KEY" \
-        -d '{"jsonrpc":"2.0","id":1,"method":"whoami"}')
-    if [ "$CODE" != "200" ]; then
-        echo "A chave salva em .env nao foi aceita por $BASE ($CODE)." >&2
+if KEY=$(saved_key); then
+    if ! key_ok "$URL" "$KEY"; then
+        echo "A chave salva em .env nao foi aceita por $BASE." >&2
         echo "Apague a linha DMRPG_KEY do .env e rode /start de novo." >&2
         exit 4
     fi

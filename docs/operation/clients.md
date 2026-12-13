@@ -13,7 +13,7 @@ O projeto-modelo traz dois comandos que configuram tudo sem editar arquivo:
 
 | Comando | O que faz |
 | --- | --- |
-| `/start` | Confere o servidor oficial, aponta o cliente para ele, cria a chave no `.env` quando ainda não existe e confirma a chave salva. |
+| `/start` | Com a mesa já configurada e respondendo, só confirma o endereço e devolve você ao MESA. Sem mesa configurada, confere o servidor oficial, aponta o cliente para ele, cria a chave no `.env` e confirma a chave salva. |
 | `/start-local` | O mesmo contra um servidor seu: `http://127.0.0.1:8787` por padrão, ou o endereço passado depois do comando (`/start-local 192.168.0.10:8787`). |
 
 Os dois rodam `scripts/start.sh` (ou `scripts\start.ps1`) e terminam pedindo para fechar e reabrir o cliente, que é quando ele recarrega a chave e o endereço. Quando o servidor oficial não responde, o `/start` avisa: **“Servidor indisponível. Use '/start-local' para configurar uma sessão local”**.
