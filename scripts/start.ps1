@@ -11,7 +11,7 @@ param([switch]$Local, [string]$Url)
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$Official = if ($env:DMRPG_OFFICIAL_URL) { $env:DMRPG_OFFICIAL_URL } else { "https://dmrpg.dipiapps.tec/rpc" }
+$Official = if ($env:DMRPG_OFFICIAL_URL) { $env:DMRPG_OFFICIAL_URL } else { "https://dmrpg.dipiapps.tec.br/rpc" }
 $LocalDefault = if ($env:DMRPG_LOCAL_URL) { $env:DMRPG_LOCAL_URL } else { "http://127.0.0.1:8787/rpc" }
 $OfficialMessage = "Servidor indisponível. Use '/start-local' para configurar uma sessão local"
 $Configs = @("opencode.json", ".mcp.json", ".cursor/mcp.json", ".gemini/settings.json")

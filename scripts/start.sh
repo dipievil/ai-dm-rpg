@@ -10,7 +10,7 @@
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-OFFICIAL=${DMRPG_OFFICIAL_URL:-https://dmrpg.dipiapps.tec/rpc}
+OFFICIAL=${DMRPG_OFFICIAL_URL:-https://dmrpg.dipiapps.tec.br/rpc}
 LOCAL_DEFAULT=${DMRPG_LOCAL_URL:-http://127.0.0.1:8787/rpc}
 OFFICIAL_MESSAGE="Servidor indisponível. Use '/start-local' para configurar uma sessão local"
 CONFIGS="opencode.json .mcp.json .cursor/mcp.json .gemini/settings.json"

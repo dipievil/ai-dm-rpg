@@ -1,7 +1,7 @@
 <!-- Copiado de docs/operation/clients.md do repositório principal do projeto; edite lá, não aqui. -->
 # Seu cliente de IA
 
-Configuração do cliente para abrir a mesa. O servidor é o mesmo para todos: `https://dmrpg.dipiapps.tec/rpc`. Se você roda a própria cópia, troque pela URL local.
+Configuração do cliente para abrir a mesa. O servidor é o mesmo para todos: `https://dmrpg.dipiapps.tec.br/rpc`. Se você roda a própria cópia, troque pela URL local.
 
 Cada bloco traz o arquivo de instrução que o cliente lê, a configuração MCP, o teste de conexão e o que fazer quando o cliente ignora as instruções. O projeto-modelo já traz os arquivos de instrução; a configuração MCP é uma vez por cliente.
 
@@ -69,7 +69,7 @@ Instrução: `AGENTS.md` na raiz da mesa. O opencode também lê `.opencode/` pa
     "servers": {
       "dmrpg": {
         "type": "remote",
-        "url": "https://dmrpg.dipiapps.tec/rpc",
+        "url": "https://dmrpg.dipiapps.tec.br/rpc",
         "oauth": false,
         "headers": {
           "Authorization": "Bearer {env:DMRPG_KEY}"
@@ -97,7 +97,7 @@ Instrução: `CLAUDE.md` na raiz, importando o texto com `@AGENTS.md` (o projeto
   "mcpServers": {
     "dmrpg": {
       "type": "http",
-      "url": "https://dmrpg.dipiapps.tec/rpc",
+      "url": "https://dmrpg.dipiapps.tec.br/rpc",
       "headers": {
         "Authorization": "Bearer ${DMRPG_KEY}"
       }
@@ -109,7 +109,7 @@ Instrução: `CLAUDE.md` na raiz, importando o texto com `@AGENTS.md` (o projeto
 O Claude Code expande `${NOME}`. Na primeira sessão ele pede aprovação do servidor do projeto; aceite. Alternativa por linha de comando:
 
 ```sh
-claude mcp add --transport http dmrpg https://dmrpg.dipiapps.tec/rpc \
+claude mcp add --transport http dmrpg https://dmrpg.dipiapps.tec.br/rpc \
   --header "Authorization: Bearer $DMRPG_KEY"
 ```
 
@@ -125,7 +125,7 @@ Instrução: `AGENTS.md` na raiz da mesa.
 
 ```toml
 [mcp_servers.dmrpg]
-url = "https://dmrpg.dipiapps.tec/rpc"
+url = "https://dmrpg.dipiapps.tec.br/rpc"
 bearer_token_env_var = "DMRPG_KEY"
 ```
 
@@ -145,7 +145,7 @@ Instrução: `.cursor/rules/dmrpg.mdc` com `alwaysApply: true` (o projeto-modelo
 {
   "mcpServers": {
     "dmrpg": {
-      "url": "https://dmrpg.dipiapps.tec/rpc",
+      "url": "https://dmrpg.dipiapps.tec.br/rpc",
       "headers": {
         "Authorization": "Bearer ${env:DMRPG_KEY}"
       }
@@ -171,7 +171,7 @@ Configuração nativa do Copilot: `.mcp.json` na raiz da mesa — o mesmo arquiv
   "mcpServers": {
     "dmrpg": {
       "type": "http",
-      "url": "https://dmrpg.dipiapps.tec/rpc",
+      "url": "https://dmrpg.dipiapps.tec.br/rpc",
       "headers": {
         "Authorization": "Bearer ${DMRPG_KEY}"
       }
@@ -196,7 +196,7 @@ Instrução: `GEMINI.md` na raiz da mesa.
 {
   "mcpServers": {
     "dmrpg": {
-      "httpUrl": "https://dmrpg.dipiapps.tec/rpc",
+      "httpUrl": "https://dmrpg.dipiapps.tec.br/rpc",
       "headers": {
         "Authorization": "Bearer ${DMRPG_KEY}"
       }

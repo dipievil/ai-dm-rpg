@@ -4,7 +4,7 @@
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-URL=${DMRPG_URL:-https://dmrpg.dipiapps.tec/rpc}
+URL=${DMRPG_URL:-https://dmrpg.dipiapps.tec.br/rpc}
 NAME=${1-${DMRPG_NAME-}}
 
 die() {

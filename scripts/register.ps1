@@ -5,7 +5,7 @@ param([string]$Name = $env:DMRPG_NAME)
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$Url = if ($env:DMRPG_URL) { $env:DMRPG_URL } else { "https://dmrpg.dipiapps.tec/rpc" }
+$Url = if ($env:DMRPG_URL) { $env:DMRPG_URL } else { "https://dmrpg.dipiapps.tec.br/rpc" }
 
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

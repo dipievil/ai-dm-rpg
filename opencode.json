@@ -4,7 +4,7 @@
     "servers": {
       "dmrpg": {
         "type": "remote",
-        "url": "https://dmrpg.dipiapps.tec/rpc",
+        "url": "https://dmrpg.dipiapps.tec.br/rpc",
         "oauth": false,
         "headers": {
           "Authorization": "Bearer {env:DMRPG_KEY}"
