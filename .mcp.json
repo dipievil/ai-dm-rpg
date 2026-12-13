@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dmrpg": {
+      "type": "http",
+      "url": "https://dmrpg.dipiapps.tec/rpc",
+      "headers": {
+        "Authorization": "Bearer ${DMRPG_KEY}"
+      }
+    }
+  }
+}

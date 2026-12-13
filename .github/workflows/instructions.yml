@@ -1,0 +1,21 @@
+name: instructions
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check generated instruction files
+        run: tools/build-instructions.sh --check
+
+  check-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check generated instruction files
+        shell: pwsh
+        run: ./tools/build-instructions.ps1 -Check

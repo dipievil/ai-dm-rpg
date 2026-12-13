@@ -1,0 +1,10 @@
+# Chave do jogador e estado local da mesa
+.env
+.env.*
+!.env.example
+.dmrpg/
+
+# Lixo de editor e sistema
+.DS_Store
+Thumbs.db
+*.log

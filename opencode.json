@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "dmrpg": {
+        "type": "remote",
+        "url": "https://dmrpg.dipiapps.tec/rpc",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:DMRPG_KEY}"
+        }
+      }
+    }
+  }
+}
