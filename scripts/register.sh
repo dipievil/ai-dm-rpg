@@ -38,6 +38,11 @@ RECOVERY=$(field recovery_code)
 if [ -z "$KEY" ]; then
     MSG=$(field message)
     [ -n "$MSG" ] || MSG=${RESP:-resposta vazia}
+    case $MSG in
+        *"invalid params"*)
+            echo "o servidor respondeu sem mundo: a base precisa do seed (make seed, em docs/operation/instalacao.md)." >&2
+            ;;
+    esac
     die "o servidor recusou o registro: $MSG"
 fi
 

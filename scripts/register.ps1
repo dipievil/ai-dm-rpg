@@ -36,6 +36,9 @@ try {
 }
 
 if ($resp.error) {
+    if ("$($resp.error.message)" -match "invalid params") {
+        Write-Host "o servidor respondeu sem mundo: a base precisa do seed (make seed, em docs/operation/instalacao.md)."
+    }
     Write-Error "o servidor recusou o registro: $($resp.error.message)"
     exit 1
 }
