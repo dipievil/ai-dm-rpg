@@ -15,35 +15,31 @@ cd minha-mesa
 
 Se preferir, baixe o ZIP e descompacte.
 
-## 2. Crie a sua chave
+## 2. Abra a mesa e digite `/start`
 
-Dentro da pasta da mesa, rode o registro:
+Abra `minha-mesa` no seu cliente de IA e aceite confiar na pasta. Na conversa, digite:
 
-```sh
-# Linux e macOS
-scripts/register.sh
+```text
+/start
 ```
 
-```powershell
-# Windows PowerShell
-.\scripts\register.ps1
+O comando confere o servidor oficial, aponta o cliente para ele, cria a sua chave no `.env` desta pasta — que fica fora do Git — e mostra o **código de recuperação** no terminal. Anote o código fora do jogo: é a única forma de reaver a conta. Depois feche e reabra o cliente pelo terminal, com o `.env` carregado (veja [Seu cliente de IA](docs/operation/clients.md)).
+
+Se o servidor oficial não responder, o mestre avisa **“Servidor indisponível. Use '/start-local' para configurar uma sessão local”**. Para jogar na sua cópia do servidor:
+
+```text
+/start-local
+/start-local 192.168.0.10:8787
 ```
 
-O script cria a conta no servidor, grava a chave no `.env` desta pasta — que fica fora do Git — e mostra o **código de recuperação** uma única vez. Anote o código fora do jogo: é a única forma de reaver a conta. Se você roda a própria cópia do servidor, aponte o script para ela com `DMRPG_URL`.
+Sem endereço, ele usa `http://127.0.0.1:8787`. Os comandos existem no opencode, no Claude Code, no Gemini CLI e no VS Code/Copilot; no Codex e no Cursor, rode `scripts/start.sh` (ou `.ps1`) no terminal, com `--local` para servidor próprio.
 
-## 3. Abra a mesa e jogue
-
-Abra `minha-mesa` no seu cliente de IA, **pelo terminal**, depois de carregar o `.env` (os comandos estão em [Seu cliente de IA](docs/operation/clients.md)). Na primeira vez, aceite confiar na pasta e ligar o servidor do jogo.
-
-- **opencode** já usa `opencode.json`.
-- **Claude Code** e **VS Code/Copilot** usam `.mcp.json`.
-- **Cursor** usa `.cursor/mcp.json`.
-- **Codex** e **Gemini CLI** configuram o MCP nos arquivos globais do próprio cliente.
+## 3. Jogue
 
 O mestre começa no modo **MESA** (ficha) e entra no modo **JOGO** na primeira cena. Para o guia completo, veja [Começar a jogar](docs/play/instalacao.md).
 
 ## Arquivos gerados
 
-`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` e `.cursor/rules/dmrpg.mdc` são gerados a partir de `instructions/dmrpg.md`. Não edite os adaptadores à mão: no repositório principal, `make starter` copia o texto canônico e roda o gerador.
+`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` e `.cursor/rules/dmrpg.mdc` são gerados a partir de `instructions/dmrpg.md`. Os comandos `.opencode/commands/`, `.claude/commands/`, `.gemini/commands/` e `.github/prompts/` são gerados a partir de `commands/*.md`. Não edite nenhum deles à mão: no repositório principal, `make starter` copia os textos canônicos e roda o gerador.
 
 A chave nunca deve ser colada em arquivo versionado, no chat ou em captura de tela.

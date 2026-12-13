@@ -7,9 +7,22 @@ Cada bloco traz o arquivo de instrução que o cliente lê, a configuração MCP
 
 A chave fica em `DMRPG_KEY`, no `.env` da pasta da mesa. O `.env` não vai para o Git. Nunca cole a chave no chat, em um arquivo versionado ou em uma captura de tela.
 
+## Comandos da mesa
+
+O projeto-modelo traz dois comandos que configuram tudo sem editar arquivo:
+
+| Comando | O que faz |
+| --- | --- |
+| `/start` | Confere o servidor oficial, aponta o cliente para ele, cria a chave no `.env` quando ainda não existe e confirma a chave salva. |
+| `/start-local` | O mesmo contra um servidor seu: `http://127.0.0.1:8787` por padrão, ou o endereço passado depois do comando (`/start-local 192.168.0.10:8787`). |
+
+Os dois rodam `scripts/start.sh` (ou `scripts\start.ps1`) e terminam pedindo para fechar e reabrir o cliente, que é quando ele recarrega a chave e o endereço. Quando o servidor oficial não responde, o `/start` avisa: **“Servidor indisponível. Use '/start-local' para configurar uma sessão local”**.
+
+Os comandos existem no opencode (`.opencode/commands/`), no Claude Code (`.claude/commands/`), no Gemini CLI (`.gemini/commands/`) e no VS Code/Copilot (`.github/prompts/`). O Codex não tem comando de projeto: nele, rode `scripts/start.sh --local` no terminal.
+
 ## Antes de abrir o cliente
 
-A chave nasce fora do cliente: `scripts/register.sh` (ou `.ps1`) cria a conta, grava o `.env` e mostra o código de recuperação. O cliente nunca chama o registro. Sem chave no `.env`, o servidor responde `401` e o cliente não chega a listar as ferramentas do jogo — o registro é o primeiro passo de [Começar a jogar](../play/instalacao.md).
+A chave nasce fora do cliente: `scripts/start.sh` (ou `scripts\start.ps1`) confere o servidor e, se ainda não houver chave, chama `scripts/register.sh` (`.ps1`), que cria a conta, grava o `.env` e mostra o código de recuperação. O cliente nunca chama o registro. Sem chave no `.env`, o servidor responde `401` e o cliente não chega a listar as ferramentas do jogo — o registro é o primeiro passo de [Começar a jogar](../play/instalacao.md).
 
 Não conte com o cliente lendo o `.env` sozinho. Abra o cliente pelo terminal, na pasta da mesa, depois de carregar o arquivo:
 
