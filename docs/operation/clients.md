@@ -9,6 +9,8 @@ A chave fica em `DMRPG_KEY`, no `.env` da pasta da mesa. O `.env` não vai para 
 
 ## Antes de abrir o cliente
 
+A chave nasce fora do cliente: `scripts/register.sh` (ou `.ps1`) cria a conta, grava o `.env` e mostra o código de recuperação. O cliente nunca chama o registro. Sem chave no `.env`, o servidor responde `401` e o cliente não chega a listar as ferramentas do jogo — o registro é o primeiro passo de [Começar a jogar](../play/instalacao.md).
+
 Não conte com o cliente lendo o `.env` sozinho. Abra o cliente pelo terminal, na pasta da mesa, depois de carregar o arquivo:
 
 ```sh
@@ -201,7 +203,7 @@ O Gemini CLI expande `${NOME}` nos headers. Se a variável não chegar, confira 
 | O que acontece | O que fazer |
 | --- | --- |
 | O agente responde como assistente | O arquivo de instrução não foi carregado. Abra uma sessão nova, confirme o arquivo do cliente na raiz da mesa e remova instruções globais conflitantes. |
-| “Sem autorização” ou `401` | A chave não chegou ao cliente. Confira `DMRPG_KEY` no `.env`, carregue o arquivo no terminal antes de abrir o cliente e reinicie. |
+| “Sem autorização” ou `401` | A chave não chegou ao cliente. Confira `DMRPG_KEY` no `.env` (o script de registro grava), carregue o arquivo no terminal antes de abrir o cliente e reinicie. Se ainda não tem chave, rode `./scripts/register.sh`. No opencode, o serviço em segundo plano só enxerga a variável se o cliente foi aberto depois de carregar o `.env`. |
 | O cliente não encontra as ferramentas | A configuração MCP não foi aceita. Confira o caminho e o formato do arquivo no bloco do seu cliente. |
 | As ferramentas funcionam, mas a cena não muda | O servidor recusou a ação ou está fora. A ação não aconteceu; não insista pedindo o mesmo resultado. |
 

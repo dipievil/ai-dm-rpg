@@ -15,32 +15,32 @@ cd minha-mesa
 
 Se preferir, baixe o ZIP e descompacte.
 
-## 2. Abra a pasta no seu cliente
+## 2. Crie a sua chave
 
-Abra `minha-mesa` no seu cliente de IA. Na primeira vez, aceite confiar na pasta e ligar o servidor do jogo.
+Dentro da pasta da mesa, rode o registro:
+
+```sh
+# Linux e macOS
+scripts/register.sh
+```
+
+```powershell
+# Windows PowerShell
+.\scripts\register.ps1
+```
+
+O script cria a conta no servidor, grava a chave no `.env` desta pasta — que fica fora do Git — e mostra o **código de recuperação** uma única vez. Anote o código fora do jogo: é a única forma de reaver a conta. Se você roda a própria cópia do servidor, aponte o script para ela com `DMRPG_URL`.
+
+## 3. Abra a mesa e jogue
+
+Abra `minha-mesa` no seu cliente de IA, **pelo terminal**, depois de carregar o `.env` (os comandos estão em [Seu cliente de IA](docs/operation/clients.md)). Na primeira vez, aceite confiar na pasta e ligar o servidor do jogo.
 
 - **opencode** já usa `opencode.json`.
 - **Claude Code** e **VS Code/Copilot** usam `.mcp.json`.
 - **Cursor** usa `.cursor/mcp.json`.
 - **Codex** e **Gemini CLI** configuram o MCP nos arquivos globais do próprio cliente.
 
-O passo a passo de cada cliente, com URL, chave e teste, está em [Seu cliente de IA](docs/operation/clients.md). Para o guia completo, veja [Começar a jogar](docs/play/instalacao.md).
-
-## 3. Guarde a chave e jogue
-
-O primeiro acesso cria a chave do jogador. Guarde-a no `.env` desta pasta, que fica fora do Git:
-
-```sh
-# Linux e macOS
-scripts/save-key.sh
-```
-
-```powershell
-# Windows PowerShell
-.\scripts\save-key.ps1
-```
-
-Depois de salvar a chave, reabra o cliente. O mestre começa no modo **MESA** (conexão e ficha) e entra no modo **JOGO** na primeira cena.
+O mestre começa no modo **MESA** (ficha) e entra no modo **JOGO** na primeira cena. Para o guia completo, veja [Começar a jogar](docs/play/instalacao.md).
 
 ## Arquivos gerados
 
