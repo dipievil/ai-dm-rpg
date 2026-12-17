@@ -1,4 +1,8 @@
-# Agent DM RPG — sua mesa
+<p align="center">
+  <img src="docs/assets/1797496636660.jpg" alt="Agent DM RPG — sua mesa" width="640">
+</p>
+
+<h1 align="center">Agent DM RPG — sua mesa</h1>
 
 Esta pasta é a mesa: as instruções do mestre, a ligação com o servidor e os scripts para guardar a chave. Você não precisa programar nem configurar um servidor.
 
