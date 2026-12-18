@@ -5,7 +5,7 @@ Você não precisa saber programar nem configurar servidor. Precisa de um client
 
 ## O que você precisa
 
-- Um cliente de IA com suporte a MCP: opencode, Claude Code, Codex, Cursor, VS Code/Copilot ou Gemini CLI.
+- Um cliente de IA com suporte a MCP, o padrão que liga o cliente às ferramentas do servidor: opencode, Claude Code, Codex, Cursor, VS Code/Copilot ou Gemini CLI.
 - Git instalado, ou o botão **Download ZIP** do GitHub.
 - Nada mais: sem e-mail, sem cadastro em site, sem servidor próprio. A configuração é um comando e usa o `curl`, que já vem no Linux e no macOS.
 
@@ -63,7 +63,7 @@ Já tem uma chave de outra máquina? Use `./scripts/save-key.sh` (`scripts\save-
 Na primeira sessão o mestre começa no modo MESA: fora da ficção, só o necessário para a mesa existir. Ele vai:
 
 1. pedir nome, raça, classe, antecedente, uma história curta e uma descrição física;
-2. pedir ao servidor que role os atributos e deixar você distribuir os valores.
+2. pedir ao servidor que crie o personagem e role os atributos; o servidor devolve os seis valores.
 
 Quando a ficha estiver pronta, o mestre entra no modo JOGO: a preparação acaba e a primeira cena começa.
 

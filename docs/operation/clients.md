@@ -5,7 +5,7 @@ Configuração do cliente para abrir a mesa. O servidor é o mesmo para todos: `
 
 Cada bloco traz o arquivo de instrução que o cliente lê, a configuração MCP, o teste de conexão e o que fazer quando o cliente ignora as instruções. O projeto-modelo já traz os arquivos de instrução; a configuração MCP é uma vez por cliente.
 
-A chave fica em `DMRPG_KEY`, no `.env` da pasta da mesa. O `.env` não vai para o Git. Nunca cole a chave no chat, em um arquivo versionado ou em uma captura de tela.
+Use uma pasta de mesa por servidor; não reutilize a chave de outra instância ao configurar /start-local. Para uma mesa remota, use HTTPS. A chave fica em `DMRPG_KEY`, no `.env` da pasta da mesa. O `.env` não vai para o Git. Nunca cole a chave no chat, em um arquivo versionado ou em uma captura de tela.
 
 ## Comandos da mesa
 
