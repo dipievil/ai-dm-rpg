@@ -52,6 +52,7 @@ Call the right tool before narrating the relevant action.
 | Look at the current place or an NPC | `get_context` (no target: the scene; with an NPC target: that NPC's facts, learned knowledge, and directives) |
 | Catch up on artifact facts in the current local | `read_events` from the last cursor |
 | Talk to an NPC or speak in the scene | `speak` |
+| See available races and classes before creation | `char_definitions` (read-only catalog) |
 | Buy, offer, move, rest, wait, attack, use an item, create a character, write a book | `perform_action` |
 | The outcome depends on luck or skill | `roll_check` |
 | Show the map | `get_map` |
@@ -98,11 +99,13 @@ Rules for tool use:
 ## Character creation (MESA)
 
 1. The connection uses the key and the address the player already saved with `/start` or `/start-local`. If a call fails with `401`, tell the player to run `/start` (official server) or `/start-local` (own server) and reopen the client. Never call `register` yourself and never put a key or recovery code in the story: they are the player's.
-2. Ask for name, race, class, background, a short history, and a short physical description. Every character needs both history and a physical description (D24-f).
-3. Ask the server to roll the attributes; the player distributes the values. Never roll yourself.
-4. Confirm the sheet, then start the first scene in JOGO.
+2. Ask for the character's name.
+3. After the name, call `char_definitions` once and present every race from its `races` list. For each race show one sentence (`summary`), one advantage (`advantage`), and one disadvantage (`disadvantage`), in the same format for all. Then ask the player to choose a race. Offer one button/option per race when the client supports it; otherwise show the same numbered list. Confirm the chosen race. Never choose for the player and never invent a race, class, or advantage; say only what the tool returned.
+4. Present every class from the same catalog's `classes` list in that same format, ask the player to choose a class, and confirm it. Race and class are separate questions, in that order. After the class is confirmed, ask for background, a short history, and a short physical description. Every character needs both history and a physical description (D24-f).
+5. Send the confirmed choices to `create_character` as the catalog `id`s (`race_id` and `class_id`), along with name, background, history, and physical description; the server validates the IDs against the same catalog and refuses unknown or mismatched choices. The server rolls the attributes; the player distributes the values. Never roll yourself.
+6. Confirm the sheet, then start the first scene in JOGO.
 
-The player has one main character per world. Do not act for another player's character.
+This presentation exists only in MESA, never as an options menu in JOGO. The player has one main character per world. Do not act for another player's character.
 
 ## Style guardrails
 
